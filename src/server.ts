@@ -2,6 +2,27 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { site } from "./lib/site";
+
+// Legacy/alternate hostnames that must consolidate onto the canonical www domain.
+const LEGACY_HOSTS = new Set(["ecomalyst.com", "ecomalyst.in", "www.ecomalyst.in"]);
+
+const CANONICAL_ORIGIN = site.siteUrl.replace(/\/$/, "");
+
+/** 301 any request that arrives on a legacy hostname to the canonical origin. */
+function canonicalRedirect(request: Request): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return undefined;
+  const host = (request.headers.get("host") ?? "").trim().toLowerCase().replace(/:\d+$/, "");
+  if (!LEGACY_HOSTS.has(host)) return undefined;
+  const url = new URL(request.url);
+  return new Response(null, {
+    status: 301,
+    headers: {
+      location: `${CANONICAL_ORIGIN}${url.pathname}${url.search}`,
+      "cache-control": "public, max-age=3600",
+    },
+  });
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +67,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = canonicalRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

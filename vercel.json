@@ -1,4 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nitro"
+  "framework": "nitro",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "ecomalyst.com" }],
+      "destination": "https://www.ecomalyst.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "ecomalyst.in" }],
+      "destination": "https://www.ecomalyst.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.ecomalyst.in" }],
+      "destination": "https://www.ecomalyst.com/:path*",
+      "permanent": true
+    }
+  ]
 }

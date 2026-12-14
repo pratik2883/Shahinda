@@ -3,10 +3,11 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#impact", label: "Impact" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#impact", label: "Impact" },
+  { href: "/home-business", label: "Local Business" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -16,7 +17,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20">
         <a
-          href="#top"
+          href="/"
           className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground"
         >
           <img
@@ -27,7 +28,7 @@ export function Header() {
           <span>{site.brandName}</span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -38,7 +39,7 @@ export function Header() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="/#contact"
             className="group inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-sm text-primary-foreground transition-opacity hover:opacity-90"
           >
             Book a Consultation
@@ -70,7 +71,7 @@ export function Header() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="my-4 bg-primary px-5 py-3.5 text-center text-sm text-primary-foreground"
             >

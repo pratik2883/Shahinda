@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  LayoutTemplate,
   Store,
   Zap,
   Target,
@@ -123,6 +124,18 @@ export function Hero() {
               See the Impact
             </Cta>
           </div>
+
+          <p className="mt-9 flex items-start gap-2.5 border-y border-border py-3.5 text-sm leading-relaxed text-muted-foreground">
+            <MapPin
+              className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <span>
+              Based in Ambernath · Working with businesses in Ambernath, Badlapur, Kalyan, Thane
+              &amp; across India
+            </span>
+          </p>
         </Reveal>
 
         <Reveal delay={150} className="relative mx-auto w-full max-w-md">
@@ -254,6 +267,16 @@ const services = [
     t: "Catalog & Product Page Optimization",
     d: "Make every product page easier to find, understand and choose.",
   },
+  {
+    icon: Instagram,
+    t: "Social Media Management",
+    d: "Instagram and Facebook pages set up properly, with regular posts, Reels and replies planned for you, so customers see you are active and can trust you.",
+  },
+  {
+    icon: LayoutTemplate,
+    t: "Website Planning & Setup Guidance",
+    d: "We plan what your website should show and sell, guide the setup and check it before launch. For local and home businesses, we help you get a simple website through our web partner.",
+  },
 ];
 
 export function Services() {
@@ -283,10 +306,10 @@ export function Services() {
         ))}
         <a
           href="#contact"
-          className="group flex flex-col justify-between border-b border-r border-border bg-primary p-8 text-primary-foreground sm:col-span-2"
+          className="group flex flex-col justify-between gap-6 border-b border-r border-border bg-primary p-8 text-primary-foreground sm:col-span-2 lg:col-span-4 lg:flex-row lg:items-center"
         >
           <span className="eyebrow !text-lime">Not sure where to start?</span>
-          <span className="mt-14 flex items-center gap-2 font-display text-xl">
+          <span className="flex items-center gap-2 font-display text-xl">
             Let's find it together
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </span>
@@ -474,6 +497,27 @@ export function Audience() {
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </span>
         </a>
+        <Reveal className="border-b border-r border-border bg-card p-8 sm:col-span-2 lg:col-span-4 lg:p-10">
+          <div className="grid gap-6 lg:grid-cols-[1.7fr_auto] lg:items-center lg:gap-10">
+            <div>
+              <p className="eyebrow flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5 text-gold" strokeWidth={1.5} aria-hidden="true" />
+                Local &amp; home businesses
+              </p>
+              <h3 className="mt-4 text-2xl leading-tight text-foreground">
+                Local Shops, Salons &amp; Home Businesses
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                Home food and tiffin, parlours, tutors, gyms, clinics and local shops in Ambernath,
+                Badlapur and Kalyan. We help you get a simple website, a proper Instagram and
+                Facebook page, and more enquiries.
+              </p>
+            </div>
+            <div className="lg:justify-self-end">
+              <Cta href="/home-business">See how it works</Cta>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </Shell>
   );
@@ -613,7 +657,7 @@ export function Contact() {
     { icon: Phone, l: "Phone", v: PHONE, h: `tel:+${site.phoneDigits}` },
     { icon: Instagram, l: "Instagram", v: "@shahin_ecomalyst", h: site.instagram },
     { icon: Facebook, l: "Facebook", v: "Ecomalyst", h: site.facebook },
-    { icon: MapPin, l: "Location", v: "India" },
+    { icon: MapPin, l: "Location", v: "Ambernath, Maharashtra" },
   ];
   return (
     <Shell id="contact" className="py-24 lg:py-32">
@@ -673,6 +717,14 @@ export function Footer() {
           </p>
           <p className="mt-4 text-xs tracking-wide text-muted-foreground">
             Marketplace • D2C • Ecommerce Growth
+          </p>
+          <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+            <MapPin
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <span>Ambernath, Maharashtra · Serving Ambernath, Badlapur, Kalyan &amp; Thane</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-6 text-sm text-foreground">
